@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Театр как социальный институт — Школьный проект</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fb;
+            color: #2c3e50;
+            padding: 30px 20px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Заголовок */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #5a6a7a;
+            font-style: italic;
+            border-bottom: 3px solid #f59e0b;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Сетка карточек */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.08);
+            border-top: 4px solid #1e3a8a;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0; /* Скрыто до анимации */
+            transform: translateY(40px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(30, 58, 138, 0.15);
+        }
+
+        .card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px dashed #e0e7ef;
+            padding-bottom: 10px;
+        }
+
+        .card h2 .icon {
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #34495e;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+            color: #34495e;
+        }
+
+        .card ul li::before {
+            content: "✓";
+            color: #f59e0b;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: #b45309;
+            font-weight: 600;
+        }
+
+        /* Связи с институтами */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-item {
+            background-color: #f0f7ff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+            font-size: 0.95rem;
+        }
+
+        .link-item strong {
+            color: #1e3a8a;
+        }
+
+        /* Блок примеров */
+        .examples {
+            margin-top: 30px;
+        }
+
+        .examples .card {
+            border-top-color: #ef4444;
+        }
+
+        .examples .card h2 {
+            color: #b91c1c;
+        }
+
+        .examples .card ul li::before {
+            content: "★";
+            color: #ef4444;
+        }
+
+        /* Анимация появления заголовка */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Адаптив */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.7rem; }
+            .subtitle { font-size: 0.95rem; }
+            .card { padding: 18px; }
+            .card h2 { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Театр как социальный институт</h1>
+            <p class="subtitle">Место театра в жизни общества и его связь с другими сферами</p>
+        </header>
+
+        <div class="grid">
+            <!-- Блок 1 -->
+            <div class="card">
+                <h2><span class="icon">📖</span> Что это и зачем?</h2>
+                <p><span class="highlight">Определение:</span> Театр — это социальный институт, который удовлетворяет духовные и эстетические потребности общества через сценическое искусство.</p>
+                <p><span class="highlight">Главная миссия:</span> Формирование ценностей, сохранение культурного кода и социализация личности.</p>
+            </div>
+
+            <!-- Блок 2 -->
+            <div class="card">
+                <h2><span class="icon">⚙️</span> Функции театра</h2>
+                <ul>
+                    <li><strong>Социализирующая:</strong> учит эмпатии и пониманию других людей.</li>
+                    <li><strong>Культурно-воспитательная:</strong> приобщает к классике и формирует вкус.</li>
+                    <li><strong>Коммуникативная:</strong> создает площадку для обсуждения острых социальных тем.</li>
+                    <li><strong>Досуговая:</strong> организация свободного времени.</li>
+                    <li><strong>Компенсаторная:</strong> помогает пережить эмоции, которых не хватает в жизни.</li>
+                </ul>
+            </div>
+
+            <!-- Блок 3 -->
+            <div class="card">
+                <h2><span class="icon">🎭</span> Виды театрального искусства</h2>
+                <ul>
+                    <li><strong>Драматический</strong> (спектакли по пьесам).</li>
+                    <li><strong>Музыкальный</strong> (опера, балет, мюзикл).</li>
+                    <li><strong>Кукольный</strong> (для детей и взрослых).</li>
+                    <li><strong>Пантомима и пластический театр</strong> (без слов, через движение).</li>
+                    <li><strong>Уличный театр</strong> (взаимодействие со зрителем на открытом пространстве).</li>
+                </ul>
+            </div>
+
+            <!-- Блок 4 -->
+            <div class="card">
+                <h2><span class="icon">🔗</span> Связь с другими институтами</h2>
+                <div class="links">
+                    <div class="link-item">
+                        <strong>С образованием:</strong> школьные театры, уроки МХК, театральные вузы (ГИТИС, Щукинское училище).
+                    </div>
+                    <div class="link-item">
+                        <strong>С семьей:</strong> совместные походы в театр как форма досуга и воспитания, семейные традиции.
+                    </div>
+                    <div class="link-item">
+                        <strong>Со СМИ:</strong> театральная критика, реклама спектаклей, онлайн-трансляции постановок.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 5 -->
+        <div class="examples">
+            <div class="card">
+                <h2><span class="icon">🇷🇺</span> 3 примера из современной России</h2>
+                <ul>
+                    <li><strong>«Современник» и «Ленком Марка Захарова»:</strong> сохранение традиций при обновлении репертуара и активное обсуждение современности.</li>
+                    <li><strong>Проект «Театр наций»:</strong> гастроли по всей стране и социальные проекты (например, спектакли для людей с ограниченными возможностями здоровья).</li>
+                    <li><strong>Фестиваль «Золотая маска»:</strong> главная национальная театральная премия, которая формирует тренды и привлекает внимание СМИ к театральной жизни.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Анимация появления карточек при прокрутке
+        const cards = document.querySelectorAll('.card');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Небольшая задержка для эффекта "волны"
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
